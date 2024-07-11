@@ -38,11 +38,43 @@ class KthLinkedList {
     current.next = newNode;
   }
 
+  /**
+   * Reverse a linked list without using 'prev'
+   */
+  reverseList() {
+    if (this.head === null) return;
+
+    let current = this.head;
+    let next = null;
+    let newHead = null;
+
+    const result = [];
+
+    while (current !== null) {
+      next = current.next; // Store next node
+      current.next = newHead; // Reverse current node's pointer
+      newHead = current; // Move new head to current node
+      current = next; // Move to next node
+    }
+
+    this.head = newHead; // Update head to new front
+
+    // Collect reversed list values into result array
+    current = this.head;
+    while (current !== null) {
+      result.push(current.value);
+      current = current.next;
+    }
+
+    console.log(result.join(" -> "));
+  }
+
   printAll() {
-    console.log("Insert");
+    console.log("List:");
     let current = this.head;
     if (current === null) {
-      return -1;
+      console.log("List is empty");
+      return;
     }
     while (current !== null) {
       console.log(current.value);
@@ -58,11 +90,14 @@ class KthLinkedList {
   list.insertAtKthPosition(1, 0);
   list.insertAtKthPosition(4, 1);
   list.insertAtKthPosition(2, 2);
-
   list.insertAtKthPosition(3, 3);
+  // list.insertAtKthPosition(9, 2);
 
-  list.insertAtKthPosition(9, 2);
-
+  console.log("Original List:");
   list.printAll();
-  // list.insertAtKthPosition(1,0)
+
+  list.reverseList();
+
+  console.log("Reversed List:");
+  list.printAll();
 })();
